@@ -1,5 +1,44 @@
 # Sparkdo-Kickoff
 
+One-click project setup: turns a client row in Google Sheets into an organised
+workspace in Google Drive.
+
+## What it does
+
+Each project is one row in the **Sparkdo Projects** Google Sheet. Kicking off a row:
+
+1. Creates a folder named `<Client> - <Project>` inside **Sparkdo Clients** in Drive.
+2. Adds four subfolders: `01_Admin`, `02_Assets`, `03_WIP` and `04_Finals`.
+3. Writes the folder link and today's date back into the row, so the workspace is one click away.
+
+Rows that already have a folder link are skipped, so the same project can't be
+created twice. Copying starter templates (brief, proposal, asset checklist) into
+the subfolders is built in: it switches on once the master files are listed in
+`TEMPLATES` at the top of `Code.js`.
+
+## How to use it
+
+**One-time setup:** open the
+[script editor](https://script.google.com/d/1hyRKOxWJb0kicYFpFpZJ-2XRSOAwtZb_NFOT5CytUTwn8j8yW1DTp9Qe/edit),
+choose `setup`, click **Run** and approve the permissions. This creates the
+sheet, the Drive folder and the menu. The Execution log shows the sheet's link.
+
+**For each new project:**
+
+1. Open the **Sparkdo Projects** sheet.
+2. Fill in **Client** and **Project** on a new row.
+3. Select the row. You can select several rows to set up more than one project at once.
+4. Click **Sparkdo → Kick off selected row(s)** in the menu bar.
+5. A message in the corner confirms it's done. Click the link in **Folder URL** to open the workspace.
+
+**Keep in mind:**
+
+- Don't rename the column headings (`Client`, `Project`, `Folder URL`, `Created`). The script finds its columns by these names.
+- If the **Sparkdo** menu is missing, reload the sheet.
+
+---
+
+## Working on the code
 Google Apps Script project. Code lives here and is tracked with git
 (GitHub: msziska). clasp syncs it with Google.
 
